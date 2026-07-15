@@ -2,165 +2,122 @@
 
 import { useState, useEffect, useRef } from "react"
 import Image from "next/image"
-import Link from "next/link"
-import { ShoppingBag, SlidersHorizontal, X } from "lucide-react"
+import { SlidersHorizontal, X } from "lucide-react"
 import { Header } from "@/components/boty/header"
 import { Footer } from "@/components/boty/footer"
 
-const products = [
+const designs = [
   {
-    id: "radiance-serum",
+    id: "diamond-studs",
     name: "Diamond Studs",
     description: "Classic round brilliant diamonds",
-    price: 68,
-    originalPrice: null,
     image: "/images/products/serum-bottles-1.png",
-    badge: "Bestseller",
     category: "earrings"
   },
   {
-    id: "hydrating-serum",
+    id: "drop-earrings",
     name: "Drop Earrings",
     description: "Elegant diamond drops",
-    price: 62,
-    originalPrice: null,
     image: "/images/products/eye-serum-bottles.png",
-    badge: null,
     category: "earrings"
   },
   {
-    id: "age-defense-serum",
+    id: "halo-earrings",
     name: "Halo Earrings",
     description: "Brilliant halo design",
-    price: 78,
-    originalPrice: null,
     image: "/images/products/amber-dropper-bottles.png",
-    badge: "New",
     category: "earrings"
   },
   {
-    id: "glow-serum",
+    id: "hoop-earrings",
     name: "Hoop Earrings",
     description: "Polished gold hoops",
-    price: 58,
-    originalPrice: 68,
     image: "/images/products/spray-bottles.png",
-    badge: "Sale",
     category: "earrings"
   },
   {
-    id: "hydra-cream",
+    id: "solitaire-ring",
     name: "Solitaire Ring",
     description: "Timeless engagement solitaire",
-    price: 54,
-    originalPrice: null,
     image: "/images/products/cream-jars-colored.png",
-    badge: null,
     category: "rings"
   },
   {
-    id: "gentle-cleanser",
+    id: "halo-engagement-ring",
     name: "Halo Engagement Ring",
     description: "Diamond halo center setting",
-    price: 38,
-    originalPrice: 48,
     image: "/images/products/tube-bottles.png",
-    badge: "Sale",
     category: "rings"
   },
   {
-    id: "night-cream",
+    id: "anniversary-band",
     name: "Anniversary Band",
     description: "Full eternity diamond band",
-    price: 64,
-    originalPrice: null,
     image: "/images/products/jars-wooden-lid.png",
-    badge: "Bestseller",
     category: "bands"
   },
   {
-    id: "day-cream-spf",
+    id: "fashion-ring",
     name: "Fashion Ring",
     description: "Gemstone fashion design",
-    price: 58,
-    originalPrice: null,
     image: "/images/products/pump-bottles-lavender.png",
-    badge: null,
     category: "rings"
   },
   {
-    id: "renewal-oil",
+    id: "tennis-bracelet",
     name: "Tennis Bracelet",
     description: "Line of brilliant diamonds",
-    price: 72,
-    originalPrice: null,
     image: "/images/products/pump-bottles-cream.png",
-    badge: "New",
     category: "bracelets"
   },
   {
-    id: "rosehip-oil",
+    id: "bangle-bracelet",
     name: "Bangle Bracelet",
     description: "Solid polished gold bangle",
-    price: 48,
-    originalPrice: null,
     image: "/images/products/bangle-bracelet.png",
-    badge: null,
     category: "bracelets"
   },
   {
-    id: "jojoba-oil",
+    id: "link-bracelet",
     name: "Link Bracelet",
     description: "Classic chain link style",
-    price: 42,
-    originalPrice: null,
     image: "/images/products/link-bracelet.png",
-    badge: null,
     category: "bracelets"
   },
   {
-    id: "argan-oil",
+    id: "gemstone-bracelet",
     name: "Gemstone Bracelet",
     description: "Colored gemstone accents",
-    price: 56,
-    originalPrice: null,
     image: "/images/products/gemstone-bracelet.png",
-    badge: "Bestseller",
     category: "bracelets"
   },
   {
-    id: "glow-mask",
+    id: "diamond-pendant",
     name: "Diamond Pendant",
     description: "Solitaire pendant on chain",
-    price: 45,
-    originalPrice: null,
     image: "/images/products/mask.jpg",
-    badge: null,
     category: "pendants"
   },
   {
-    id: "balance-toner",
+    id: "gemstone-pendant",
     name: "Gemstone Pendant",
     description: "Colored stone centerpiece",
-    price: 32,
-    originalPrice: null,
     image: "/images/products/toner.jpg",
-    badge: "New",
     category: "pendants"
   }
 ]
 
 const categories = ["all", "rings", "earrings", "bracelets", "pendants", "bands"]
 
-export default function ShopPage() {
+export default function GalleryPage() {
   const [selectedCategory, setSelectedCategory] = useState("all")
   const [showFilters, setShowFilters] = useState(false)
   const [isVisible, setIsVisible] = useState(false)
   const gridRef = useRef<HTMLDivElement>(null)
 
-  const filteredProducts = selectedCategory === "all"
-    ? products
-    : products.filter(p => p.category === selectedCategory)
+  const filteredDesigns = selectedCategory === "all"
+    ? designs
+    : designs.filter(d => d.category === selectedCategory)
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -193,7 +150,7 @@ export default function ShopPage() {
   return (
     <main className="min-h-screen">
       <Header />
-      
+
       <div className="pt-28 pb-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           {/* Header */}
@@ -205,7 +162,8 @@ export default function ShopPage() {
               Gallery of Designs
             </h1>
             <p className="text-lg text-muted-foreground max-w-md mx-auto">
-              Explore rings, earrings, bracelets, and custom jewelry from Levit Jewelers
+              Explore rings, earrings, bracelets, and custom jewelry from Levit Jewelers.
+              Visit us in Massapequa Park to see pieces in person.
             </p>
           </div>
 
@@ -239,7 +197,7 @@ export default function ShopPage() {
             </div>
 
             <span className="text-sm text-muted-foreground">
-              {filteredProducts.length} {filteredProducts.length === 1 ? "product" : "products"}
+              {filteredDesigns.length} {filteredDesigns.length === 1 ? "design" : "designs"}
             </span>
           </div>
 
@@ -280,19 +238,27 @@ export default function ShopPage() {
             </div>
           )}
 
-          {/* Product Grid */}
-          <div 
+          {/* Design Grid */}
+          <div
             ref={gridRef}
             className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
           >
-            {filteredProducts.map((product, index) => (
-              <ProductCard 
-                key={product.id}
-                product={product}
+            {filteredDesigns.map((design, index) => (
+              <DesignCard
+                key={design.id}
+                design={design}
                 index={index}
                 isVisible={isVisible}
               />
             ))}
+          </div>
+
+          {/* Visit CTA */}
+          <div className="text-center mt-16">
+            <p className="text-muted-foreground mb-6">
+              See something you love? Visit us at 1000 Park Blvd, Massapequa Park
+              or call <a href="tel:+15167950081" className="text-foreground underline underline-offset-4">(516) 795-0081</a>.
+            </p>
           </div>
         </div>
       </div>
@@ -302,20 +268,19 @@ export default function ShopPage() {
   )
 }
 
-function ProductCard({ 
-  product, 
-  index, 
-  isVisible 
-}: { 
-  product: typeof products[0]
+function DesignCard({
+  design,
+  index,
+  isVisible
+}: {
+  design: typeof designs[0]
   index: number
   isVisible: boolean
 }) {
   const [imageLoaded, setImageLoaded] = useState(false)
 
   return (
-    <Link
-      href={`/product/${product.id}`}
+    <div
       className={`group transition-all duration-700 ease-out ${
         isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
       }`}
@@ -325,62 +290,29 @@ function ProductCard({
         {/* Image */}
         <div className="relative aspect-square bg-muted overflow-hidden">
           {/* Skeleton */}
-          <div 
+          <div
             className={`absolute inset-0 bg-gradient-to-br from-muted via-muted/50 to-muted animate-pulse transition-opacity duration-500 ${
               imageLoaded ? 'opacity-0' : 'opacity-100'
             }`}
           />
-          
+
           <Image
-            src={product.image || "/placeholder.svg"}
-            alt={product.name}
+            src={design.image || "/placeholder.svg"}
+            alt={design.name}
             fill
             className={`object-cover boty-transition group-hover:scale-105 transition-opacity duration-500 ${
               imageLoaded ? 'opacity-100' : 'opacity-0'
             }`}
             onLoad={() => setImageLoaded(true)}
           />
-          {/* Badge */}
-          {product.badge && (
-            <span
-              className={`absolute top-4 left-4 px-3 py-1 rounded-full text-xs tracking-wide ${
-                product.badge === "Sale"
-                  ? "bg-destructive/10 text-destructive"
-                  : product.badge === "New"
-                  ? "bg-primary/10 text-primary"
-                  : "bg-accent text-accent-foreground"
-              }`}
-            >
-              {product.badge}
-            </span>
-          )}
-          {/* Quick add button */}
-          <button
-            type="button"
-            className="absolute bottom-4 right-4 w-12 h-12 rounded-full bg-background/90 backdrop-blur-sm flex items-center justify-center opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 boty-transition boty-shadow"
-            onClick={(e) => {
-              e.preventDefault()
-            }}
-            aria-label="Add to cart"
-          >
-            <ShoppingBag className="w-5 h-5 text-foreground" />
-          </button>
         </div>
 
         {/* Info */}
         <div className="p-6">
-          <h3 className="font-serif text-xl text-foreground mb-1">{product.name}</h3>
-          <p className="text-sm text-muted-foreground mb-4">{product.description}</p>
-          <div className="flex items-center gap-2">
-            <span className="text-lg font-medium text-foreground">${product.price}</span>
-            {product.originalPrice && (
-              <span className="text-sm text-muted-foreground line-through">
-                ${product.originalPrice}
-              </span>
-            )}
-          </div>
+          <h3 className="font-serif text-xl text-foreground mb-1">{design.name}</h3>
+          <p className="text-sm text-muted-foreground">{design.description}</p>
         </div>
       </div>
-    </Link>
+    </div>
   )
 }

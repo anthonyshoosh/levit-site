@@ -2,13 +2,10 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Menu, X, ShoppingBag, Search, User } from "lucide-react"
-import { CartDrawer } from "./cart-drawer"
-import { useCart } from "./cart-context"
+import { Menu, X, Phone } from "lucide-react"
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const { setIsOpen, itemCount } = useCart()
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 px-4 pt-4">
@@ -27,7 +24,7 @@ export function Header() {
           {/* Desktop Navigation - Left */}
           <div className="hidden lg:flex items-center gap-8">
             <Link
-              href="/shop"
+              href="/gallery"
               className="text-sm tracking-wide text-foreground/70 hover:text-foreground boty-transition"
             >
               Gallery
@@ -53,37 +50,16 @@ export function Header() {
 
           {/* Right Actions */}
           <div className="flex items-center gap-4">
-            <button
-              type="button"
-              className="p-2 text-foreground/70 hover:text-foreground boty-transition"
-              aria-label="Search"
+            <a
+              href="tel:+15167950081"
+              className="inline-flex items-center gap-2 p-2 text-foreground/70 hover:text-foreground boty-transition"
+              aria-label="Call Levit Jewelers"
             >
-              <Search className="w-5 h-5" />
-            </button>
-            <Link
-              href="/account"
-              className="hidden sm:block p-2 text-foreground/70 hover:text-foreground boty-transition"
-              aria-label="Account"
-            >
-              <User className="w-5 h-5" />
-            </Link>
-            <button
-              type="button"
-              onClick={() => setIsOpen(true)}
-              className="relative p-2 text-foreground/70 hover:text-foreground boty-transition"
-              aria-label="Cart"
-            >
-              <ShoppingBag className="w-5 h-5" />
-              {itemCount > 0 && (
-                <span className="absolute -top-0 -right-0 w-4 h-4 bg-primary text-primary-foreground text-[10px] flex items-center justify-center rounded-full">
-                  {itemCount}
-                </span>
-              )}
-            </button>
+              <Phone className="w-5 h-5" />
+              <span className="hidden sm:inline text-sm tracking-wide">(516) 795-0081</span>
+            </a>
           </div>
         </div>
-
-        <CartDrawer />
 
         {/* Mobile Navigation */}
         <div
@@ -93,7 +69,7 @@ export function Header() {
         >
           <div className="flex flex-col gap-4 pt-4 border-t border-border/50">
             <Link
-              href="/shop"
+              href="/gallery"
               className="text-sm tracking-wide text-foreground/70 hover:text-foreground boty-transition"
             >
               Gallery

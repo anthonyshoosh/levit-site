@@ -4,12 +4,12 @@ import Link from "next/link"
 import { Instagram, Facebook, Twitter } from "lucide-react"
 
 const footerLinks = {
-  shop: [
-    { name: "Full Gallery", href: "/shop" },
-    { name: "Rings", href: "/shop?category=rings" },
-    { name: "Earrings", href: "/shop?category=earrings" },
-    { name: "Bracelets", href: "/shop?category=bracelets" },
-    { name: "Pendants", href: "/shop?category=pendants" }
+  gallery: [
+    { name: "Full Gallery", href: "/gallery" },
+    { name: "Rings", href: "/gallery" },
+    { name: "Earrings", href: "/gallery" },
+    { name: "Bracelets", href: "/gallery" },
+    { name: "Pendants", href: "/gallery" }
   ],
   about: [
     { name: "Our Story", href: "/" },
@@ -74,11 +74,11 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Shop Links */}
+          {/* Gallery Links */}
           <div>
             <h3 className="font-medium text-foreground mb-4">Gallery</h3>
             <ul className="space-y-3">
-              {footerLinks.shop.map((link) => (
+              {footerLinks.gallery.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
