@@ -39,6 +39,25 @@ export const siteConfig = {
     },
   ],
   foundedYear: 1987,
+  geo: {
+    latitude: 40.6804,
+    longitude: -73.4546,
+  },
+  /** Nearby areas we serve for local SEO / schema */
+  areaServed: [
+    "Massapequa Park",
+    "Massapequa",
+    "East Massapequa",
+    "Seaford",
+    "Wantagh",
+    "Amityville",
+    "North Amityville",
+    "Farmingdale",
+    "East Meadow",
+    "Bellmore",
+    "Merrick",
+    "Long Island",
+  ],
 } as const
 
 export function getAbsoluteUrl(path = "/") {

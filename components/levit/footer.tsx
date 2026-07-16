@@ -2,27 +2,27 @@
 
 import Link from "next/link"
 import { Facebook, Phone, Mail, MapPin } from "lucide-react"
+import { Logo } from "@/components/levit/logo"
 import { siteConfig } from "@/lib/site"
+import { services } from "@/lib/services"
 
 const footerLinks = {
-  gallery: [
+  explore: [
     { name: "Full Gallery", href: "/gallery" },
-    { name: "Rings", href: "/gallery" },
-    { name: "Earrings", href: "/gallery" },
-    { name: "Bracelets", href: "/gallery" },
-    { name: "Pendants", href: "/gallery" },
-  ],
-  about: [
-    { name: "Our Story", href: "/#about" },
-    { name: "Services", href: "/#services" },
-    { name: "Visit Us", href: "/#visit" },
+    { name: "Guides", href: "/guides" },
+    { name: "FAQ", href: "/faq" },
+    { name: "About", href: "/about" },
     { name: "Reviews", href: "/#reviews" },
   ],
-  support: [
-    { name: "Contact Us", href: "/#visit" },
-    { name: "Hours", href: "/#visit" },
-    { name: "Directions", href: siteConfig.mapsUrl, external: true },
+  services: services.map((service) => ({
+    name: service.name,
+    href: service.href,
+  })),
+  visit: [
+    { name: "Hours & Directions", href: "/visit" },
     { name: "Call Us", href: siteConfig.phoneHref, external: true },
+    { name: "Email", href: siteConfig.emailHref, external: true },
+    { name: "Google Maps", href: siteConfig.mapsUrl, external: true },
   ],
 }
 
@@ -38,9 +38,9 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-16">
           <div className="col-span-2 md:col-span-1">
-            <h2 className="font-serif text-3xl text-foreground mb-4">
-              {siteConfig.name}
-            </h2>
+            <div className="mb-4">
+              <Logo variant="wordmark" className="h-10 w-auto" />
+            </div>
             <p className="text-sm text-muted-foreground leading-relaxed mb-6">
               Family-owned jewelers in Massapequa Park for 40+ years. Honest
               pricing, expert repairs, and fine jewelry you can trust.
@@ -92,9 +92,9 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-medium text-foreground mb-4">Gallery</h3>
+            <h3 className="font-medium text-foreground mb-4">Explore</h3>
             <ul className="space-y-3">
-              {footerLinks.gallery.map((link) => (
+              {footerLinks.explore.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
@@ -108,9 +108,9 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-medium text-foreground mb-4">About</h3>
+            <h3 className="font-medium text-foreground mb-4">Services</h3>
             <ul className="space-y-3">
-              {footerLinks.about.map((link) => (
+              {footerLinks.services.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
@@ -126,7 +126,7 @@ export function Footer() {
           <div>
             <h3 className="font-medium text-foreground mb-4">Visit</h3>
             <ul className="space-y-3">
-              {footerLinks.support.map((link) => (
+              {footerLinks.visit.map((link) => (
                 <li key={link.name}>
                   {"external" in link && link.external ? (
                     <a

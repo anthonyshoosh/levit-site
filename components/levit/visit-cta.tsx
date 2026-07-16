@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { Phone, MapPin, ArrowRight } from "lucide-react"
 import { siteConfig } from "@/lib/site"
 
@@ -34,15 +35,23 @@ export function VisitCta() {
             </a>
           </div>
 
-          <a
-            href={siteConfig.mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-primary-foreground/80 hover:text-primary-foreground site-transition underline-offset-4 hover:underline"
-          >
-            <MapPin className="w-4 h-4" />
-            {siteConfig.addressLine}
-          </a>
+          <div className="flex flex-col items-center gap-3">
+            <Link
+              href="/visit"
+              className="text-primary-foreground/80 hover:text-primary-foreground site-transition underline-offset-4 hover:underline"
+            >
+              Full hours & what to bring
+            </Link>
+            <a
+              href={siteConfig.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-primary-foreground/80 hover:text-primary-foreground site-transition underline-offset-4 hover:underline"
+            >
+              <MapPin className="w-4 h-4" />
+              {siteConfig.addressLine}
+            </a>
+          </div>
 
           <div className="mt-8 space-y-1 text-sm text-primary-foreground/70">
             {siteConfig.hours.map((row) => (
