@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
+import Link from "next/link"
 import { Gem, Wrench, ClipboardCheck, MapPin } from "lucide-react"
 
 const features = [
@@ -253,7 +254,14 @@ export function FeatureSection() {
             >
               We&apos;re the family jewelers Massapequa has relied on for over
               forty years. Better repairs, honest prices, and the know-how to
-              back it up — there&apos;s truly no one better.
+              back it up — there&apos;s truly no one better.{" "}
+              <Link
+                href="/about"
+                className="text-foreground underline underline-offset-4 hover:text-primary site-transition"
+              >
+                Read our story
+              </Link>
+              .
             </p>
 
             <div className="grid sm:grid-cols-2 gap-4">

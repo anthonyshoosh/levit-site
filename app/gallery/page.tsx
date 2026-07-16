@@ -203,7 +203,7 @@ function DesignCard({
 
           <Image
             src={design.image}
-            alt={design.name}
+            alt={`${design.name} — ${design.description} at Levit Jewelers in Massapequa Park`}
             fill
             className={`object-cover site-transition group-hover:scale-105 transition-opacity duration-500 ${
               imageLoaded ? "opacity-100" : "opacity-0"

@@ -169,7 +169,7 @@ export function ProductGrid() {
                 <div className="relative aspect-square bg-muted overflow-hidden">
                   <Image
                     src={design.image}
-                    alt={design.name}
+                    alt={`${design.name} — ${design.description} at Levit Jewelers in Massapequa Park`}
                     fill
                     className="object-cover site-transition group-hover:scale-105"
                   />

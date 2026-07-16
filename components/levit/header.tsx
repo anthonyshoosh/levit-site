@@ -3,7 +3,16 @@
 import { useState } from "react"
 import Link from "next/link"
 import { Menu, X, Phone } from "lucide-react"
+import { Logo } from "@/components/levit/logo"
 import { siteConfig } from "@/lib/site"
+
+const navLinks = [
+  { href: "/gallery", label: "Gallery" },
+  { href: "/about", label: "About" },
+  { href: "/#services", label: "Services" },
+  { href: "/visit", label: "Visit" },
+  { href: "/faq", label: "FAQ" },
+]
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -27,40 +36,24 @@ export function Header() {
           </button>
 
           <div className="hidden lg:flex items-center gap-8">
-            <Link
-              href="/gallery"
-              className="text-sm tracking-wide text-foreground/70 hover:text-foreground site-transition"
-            >
-              Gallery
-            </Link>
-            <Link
-              href="/#about"
-              className="text-sm tracking-wide text-foreground/70 hover:text-foreground site-transition"
-            >
-              About
-            </Link>
-            <Link
-              href="/#services"
-              className="text-sm tracking-wide text-foreground/70 hover:text-foreground site-transition"
-            >
-              Services
-            </Link>
-            <Link
-              href="/#visit"
-              className="text-sm tracking-wide text-foreground/70 hover:text-foreground site-transition"
-            >
-              Visit
-            </Link>
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-sm tracking-wide text-foreground/70 hover:text-foreground site-transition"
+              >
+                {link.label}
+              </Link>
+            ))}
           </div>
 
-          <Link href="/" className="absolute left-1/2 -translate-x-1/2 max-w-[calc(100%-7rem)]">
-            <h1 className="font-serif text-2xl xl:text-3xl tracking-wider text-foreground whitespace-nowrap text-center">
-              <span className="md:hidden">{siteConfig.name}</span>
-              <span className="hidden md:inline">
-                {siteConfig.name}, Massapequa Park.
-              </span>
-            </h1>
-          </Link>
+          <div className="absolute left-1/2 -translate-x-1/2 max-w-[calc(100%-7rem)] flex justify-center">
+            <Logo
+              variant="wordmark"
+              priority
+              className="h-8 w-auto sm:h-9 md:h-10"
+            />
+          </div>
 
           <div className="flex items-center gap-4">
             <a
@@ -78,38 +71,20 @@ export function Header() {
 
         <div
           className={`lg:hidden overflow-hidden site-transition ${
-            isMenuOpen ? "max-h-64 pb-6" : "max-h-0"
+            isMenuOpen ? "max-h-80 pb-6" : "max-h-0"
           }`}
         >
           <div className="flex flex-col gap-4 pt-4 border-t border-border/50">
-            <Link
-              href="/gallery"
-              onClick={closeMenu}
-              className="text-sm tracking-wide text-foreground/70 hover:text-foreground site-transition"
-            >
-              Gallery
-            </Link>
-            <Link
-              href="/#about"
-              onClick={closeMenu}
-              className="text-sm tracking-wide text-foreground/70 hover:text-foreground site-transition"
-            >
-              About
-            </Link>
-            <Link
-              href="/#services"
-              onClick={closeMenu}
-              className="text-sm tracking-wide text-foreground/70 hover:text-foreground site-transition"
-            >
-              Services
-            </Link>
-            <Link
-              href="/#visit"
-              onClick={closeMenu}
-              className="text-sm tracking-wide text-foreground/70 hover:text-foreground site-transition"
-            >
-              Visit
-            </Link>
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={closeMenu}
+                className="text-sm tracking-wide text-foreground/70 hover:text-foreground site-transition"
+              >
+                {link.label}
+              </Link>
+            ))}
           </div>
         </div>
       </nav>
