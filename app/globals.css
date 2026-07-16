@@ -3,7 +3,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Boty — Natural Skincare Theme */
+/* Levit Jewelers */
 :root {
   /* Brand Colors: Sand, Cream, Warm Beige, Olive Green, Soft Taupe, Charcoal */
   --background: #F7F4EF; /* Cream */
@@ -131,13 +131,13 @@
   }
 }
 
-/* Custom soft shadow utility */
-.boty-shadow {
+/* Soft shadow utility */
+.site-shadow {
   box-shadow: rgba(14, 63, 126, 0.04) 0px 0px 0px 1px, rgba(42, 51, 69, 0.04) 0px 1px 1px -0.5px, rgba(42, 51, 70, 0.04) 0px 3px 3px -1.5px, rgba(42, 51, 70, 0.04) 0px 6px 6px -3px, rgba(14, 63, 126, 0.04) 0px 12px 12px -6px, rgba(14, 63, 126, 0.04) 0px 24px 24px -12px;
 }
 
 /* Smooth transitions */
-.boty-transition {
+.site-transition {
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 

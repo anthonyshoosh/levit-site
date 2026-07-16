@@ -2,29 +2,29 @@
 
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
-import { Recycle, Leaf, Flower2, Globe } from "lucide-react"
+import { Gem, Wrench, ClipboardCheck, MapPin } from "lucide-react"
 
 const features = [
   {
-    icon: Recycle,
+    icon: Wrench,
+    title: "Repairs Done Right",
+    description: "From simple fixes to complex restorations — better quality than anyone around",
+  },
+  {
+    icon: ClipboardCheck,
+    title: "Honest Pricing",
+    description: "Straight answers and fair quotes. We mean what we say",
+  },
+  {
+    icon: Gem,
     title: "Custom Design",
-    description: "In-house manufacturing for one-of-a-kind pieces"
+    description: "In-house craftsmanship for pieces made for you",
   },
   {
-    icon: Leaf,
-    title: "On-Site Repair",
-    description: "Sizing, prongs, chains, and stone setting"
-  },
-  {
-    icon: Flower2,
-    title: "Appraisals",
-    description: "Insurance and estate evaluations"
-  },
-  {
-    icon: Globe,
+    icon: MapPin,
     title: "Local & Trusted",
-    description: "Serving Massapequa Park and Long Island"
-  }
+    description: "Family-owned in Massapequa Park since 1987",
+  },
 ]
 
 export function FeatureSection() {
@@ -89,19 +89,17 @@ export function FeatureSection() {
   }, [])
 
   return (
-    <section className="py-24 bg-background">
+    <section id="about" className="py-24 bg-background scroll-mt-28">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Bento Grid */}
-        <div 
+        <div
           ref={bentoRef}
           className="grid md:grid-cols-4 mb-20 md:grid-rows-[300px_300px] gap-6"
         >
-          {/* Left Large Block - Video with Overlay Card */}
-          <div 
+          <div
             className={`relative rounded-3xl overflow-hidden h-[500px] md:h-auto md:col-span-2 md:row-span-2 transition-all duration-700 ease-out ${
-              isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+              isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"
             }`}
-            style={{ transitionDelay: '0ms' }}
+            style={{ transitionDelay: "0ms" }}
           >
             <video
               autoPlay
@@ -112,39 +110,28 @@ export function FeatureSection() {
             >
               <source src="/videos/custom-crafted.mp4" type="video/mp4" />
             </video>
-            {/* Overlay Card */}
             <div className="absolute bottom-8 left-8 right-8 bg-white p-6 shadow-lg rounded-xl">
-              <div className="flex items-start gap-3">
-                <div className="flex-shrink-0">
-                  
-                </div>
-                <div>
-                  <h3 className="text-xl text-foreground mb-2 font-medium">
-                    100% <span className="">Custom Crafted</span>
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    Designed and made in-house so every piece fits your story and style.
-                  </p>
-                </div>
-              </div>
+              <h3 className="text-xl text-foreground mb-2 font-medium">
+                Custom Crafted In-House
+              </h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Designed and made here — so the piece is yours, not off a shelf.
+              </p>
             </div>
           </div>
 
-          {/* Top Right - 100% Natural */}
-          <div 
+          <div
             className={`rounded-3xl p-6 md:p-8 flex flex-col justify-center md:col-span-2 relative overflow-hidden transition-all duration-700 ease-out ${
-              isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+              isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"
             }`}
-            style={{ transitionDelay: '100ms' }}
+            style={{ transitionDelay: "100ms" }}
           >
-            {/* Background Image */}
             <Image
-              src="/images/products/0ed61900-dd29-4dd2-bc2d-abc2db54c352.png"
+              src="/images/collection.png"
               alt="Levit Jewelers collection"
               fill
               className="object-cover"
             />
-            {/* Scrim: cream product photos wash out white text */}
             <div
               className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/35 to-black/20"
               aria-hidden
@@ -155,34 +142,32 @@ export function FeatureSection() {
                 Family Owned
               </h3>
               <h3 className="text-2xl md:text-3xl text-white/80 mb-4">
-                Since 1987
+                40+ Years Strong
               </h3>
-              
+
               <div className="space-y-2">
                 <div className="flex items-center gap-2 text-white text-sm">
-                  <Leaf className="w-4 h-4 flex-shrink-0" />
+                  <Wrench className="w-4 h-4 flex-shrink-0" />
+                  <span>Expert Repairs</span>
+                </div>
+                <div className="flex items-center gap-2 text-white text-sm">
+                  <ClipboardCheck className="w-4 h-4 flex-shrink-0" />
+                  <span>Honest Pricing</span>
+                </div>
+                <div className="flex items-center gap-2 text-white text-sm">
+                  <Gem className="w-4 h-4 flex-shrink-0" />
                   <span>Custom Design</span>
-                </div>
-                <div className="flex items-center gap-2 text-white text-sm">
-                  <Flower2 className="w-4 h-4 flex-shrink-0" />
-                  <span>Jewelry Repair</span>
-                </div>
-                <div className="flex items-center gap-2 text-white text-sm">
-                  <Globe className="w-4 h-4 flex-shrink-0" />
-                  <span>Appraisals</span>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Bottom Right - Eco-Friendly Packaging */}
-          <div 
+          <div
             className={`rounded-3xl p-6 md:p-8 flex flex-col justify-center relative overflow-hidden md:col-span-2 transition-all duration-700 ease-out ${
-              isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+              isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"
             }`}
-            style={{ transitionDelay: '200ms' }}
+            style={{ transitionDelay: "200ms" }}
           >
-            {/* Background Video */}
             <video
               autoPlay
               muted
@@ -192,31 +177,24 @@ export function FeatureSection() {
             >
               <source src="/videos/repairs.mp4" type="video/mp4" />
             </video>
-            {/* Overlay for text readability */}
-            <div className="absolute inset-0 bg-transparent" />
-            
+
             <div className="relative z-10 flex flex-col justify-center h-full text-left items-start">
               <div className="inline-flex items-center justify-center w-10 h-10 mb-3">
-                <Recycle className="w-8 h-8 text-black" />
+                <Wrench className="w-8 h-8 text-black" />
               </div>
-              <h3 className="font-sans text-base mb-1 text-black">
-                On-Site
-              </h3>
-              <h3 className="text-2xl md:text-3xl mb-2 text-black">
-                Repairs
-              </h3>
+              <h3 className="font-sans text-base mb-1 text-black">Repairs</h3>
+              <h3 className="text-2xl md:text-3xl mb-2 text-black">Done Right</h3>
             </div>
           </div>
         </div>
 
-        <div 
+        <div
           ref={videoSectionRef}
           className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center my-0 py-20"
         >
-          {/* Video */}
-          <div 
-            className={`relative aspect-[4/5] rounded-3xl overflow-hidden boty-shadow transition-all duration-700 ease-out ${
-              isVideoVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+          <div
+            className={`relative aspect-[4/5] rounded-3xl overflow-hidden site-shadow transition-all duration-700 ease-out ${
+              isVideoVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"
             }`}
           >
             <video
@@ -230,37 +208,69 @@ export function FeatureSection() {
             </video>
           </div>
 
-          {/* Content */}
           <div
             ref={headerRef}
             className={`transition-all duration-700 ease-out ${
-              isVideoVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+              isVideoVisible
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-8"
             }`}
-            style={{ transitionDelay: '100ms' }}
+            style={{ transitionDelay: "100ms" }}
           >
-            <span className={`text-sm tracking-[0.3em] uppercase text-primary mb-4 block ${headerVisible ? 'animate-blur-in opacity-0' : 'opacity-0'}`} style={headerVisible ? { animationDelay: '0.2s', animationFillMode: 'forwards' } : {}}>
+            <span
+              className={`text-sm tracking-[0.3em] uppercase text-primary mb-4 block ${
+                headerVisible ? "animate-blur-in opacity-0" : "opacity-0"
+              }`}
+              style={
+                headerVisible
+                  ? { animationDelay: "0.2s", animationFillMode: "forwards" }
+                  : {}
+              }
+            >
               Why Levit
             </span>
-            <h2 className={`font-serif text-4xl leading-tight text-foreground mb-6 text-balance md:text-7xl ${headerVisible ? 'animate-blur-in opacity-0' : 'opacity-0'}`} style={headerVisible ? { animationDelay: '0.4s', animationFillMode: 'forwards' } : {}}>
-              Jewelry made personal.
+            <h2
+              className={`font-serif text-4xl leading-tight text-foreground mb-6 text-balance md:text-7xl ${
+                headerVisible ? "animate-blur-in opacity-0" : "opacity-0"
+              }`}
+              style={
+                headerVisible
+                  ? { animationDelay: "0.4s", animationFillMode: "forwards" }
+                  : {}
+              }
+            >
+              Experience you can trust.
             </h2>
-            <p className={`text-lg text-muted-foreground leading-relaxed mb-10 max-w-md ${headerVisible ? 'animate-blur-in opacity-0' : 'opacity-0'}`} style={headerVisible ? { animationDelay: '0.6s', animationFillMode: 'forwards' } : {}}>
-              We believe fine jewelry should feel personal, not pressured.
-              Every visit is guided with care, expertise, and lasting relationships.
+            <p
+              className={`text-lg text-muted-foreground leading-relaxed mb-10 max-w-md ${
+                headerVisible ? "animate-blur-in opacity-0" : "opacity-0"
+              }`}
+              style={
+                headerVisible
+                  ? { animationDelay: "0.6s", animationFillMode: "forwards" }
+                  : {}
+              }
+            >
+              We&apos;re the family jewelers Massapequa has relied on for over
+              forty years. Better repairs, honest prices, and the know-how to
+              back it up — there&apos;s truly no one better.
             </p>
 
-            {/* Feature Cards */}
             <div className="grid sm:grid-cols-2 gap-4">
               {features.map((feature) => (
                 <div
                   key={feature.title}
-                  className="group p-5 boty-transition hover:scale-[1.02] rounded-md bg-white"
+                  className="group p-5 site-transition hover:scale-[1.02] rounded-md bg-white"
                 >
-                  <div className="inline-flex items-center justify-center w-10 h-10 rounded-full mb-3 group-hover:bg-primary/20 boty-transition bg-stone-50">
+                  <div className="inline-flex items-center justify-center w-10 h-10 rounded-full mb-3 group-hover:bg-primary/20 site-transition bg-stone-50">
                     <feature.icon className="w-5 h-5 text-primary" />
                   </div>
-                  <h3 className="font-medium text-foreground mb-1">{feature.title}</h3>
-                  <p className="text-sm text-muted-foreground">{feature.description}</p>
+                  <h3 className="font-medium text-foreground mb-1">
+                    {feature.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    {feature.description}
+                  </p>
                 </div>
               ))}
             </div>

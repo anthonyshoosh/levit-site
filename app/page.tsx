@@ -1,24 +1,28 @@
-import { Header } from "@/components/boty/header"
-import { Hero } from "@/components/boty/hero"
-import { TrustBadges } from "@/components/boty/trust-badges"
-import { FeatureSection } from "@/components/boty/feature-section"
-import { ProductGrid } from "@/components/boty/product-grid"
-import { Testimonials } from "@/components/boty/testimonials"
-import { CTABanner } from "@/components/boty/cta-banner"
-import { Newsletter } from "@/components/boty/newsletter"
-import { Footer } from "@/components/boty/footer"
+import { Header } from "@/components/levit/header"
+import { Hero } from "@/components/levit/hero"
+import { TrustBadges } from "@/components/levit/trust-badges"
+import { FeatureSection } from "@/components/levit/feature-section"
+import { ProductGrid } from "@/components/levit/product-grid"
+import { Reviews } from "@/components/levit/reviews"
+import { CTABanner } from "@/components/levit/cta-banner"
+import { VisitCta } from "@/components/levit/visit-cta"
+import { Footer } from "@/components/levit/footer"
+import { LocalBusinessJsonLd } from "@/components/levit/json-ld"
 
 export default function HomePage() {
   return (
     <main>
+      <LocalBusinessJsonLd />
       <Header />
       <Hero />
       <TrustBadges />
       <ProductGrid />
       <FeatureSection />
-      <Testimonials />
+      <div id="reviews" className="scroll-mt-28">
+        <Reviews />
+      </div>
       <CTABanner />
-      <Newsletter />
+      <VisitCta />
       <Footer />
     </main>
   )

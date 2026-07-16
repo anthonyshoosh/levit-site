@@ -2,11 +2,11 @@
 
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
+import { siteConfig } from "@/lib/site"
 
 export function Hero() {
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden" style={{ backgroundColor: '#e3e1e2' }}>
-      {/* Background Video */}
       <div className="border-b border-border/50 p-6 py-2" style={{ backgroundColor: '#e3e1e2' }}>
         <video
           autoPlay
@@ -27,38 +27,47 @@ export function Hero() {
         >
           <source src="/videos/hero.mp4" type="video/mp4" />
         </video>
-        {/* Bottom fade gradient */}
         <div className="absolute bottom-0 left-0 right-0 h-[60%] bg-gradient-to-t from-background via-background/50 to-transparent" />
       </div>
 
-      {/* Content */}
       <div className="relative z-10 w-full pt-20 mr-14 lg:mr-0">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="w-full lg:max-w-xl mx-auto lg:mx-0 text-center lg:text-left">
-            <span className="text-sm uppercase mb-6 block text-black animate-blur-in opacity-0 tracking-normal" style={{ animationDelay: '0.2s', animationFillMode: 'forwards' }}>
-              1000 Park Blvd, Massapequa Park, NY 11762
-            </span>
+            <a
+              href={siteConfig.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm uppercase mb-6 block text-black animate-blur-in opacity-0 tracking-normal hover:underline underline-offset-4"
+              style={{ animationDelay: '0.2s', animationFillMode: 'forwards' }}
+            >
+              {siteConfig.addressLine}
+            </a>
             <h2 className="font-serif text-5xl md:text-6xl lg:text-7xl leading-[1.1] mb-6 text-balance text-black">
-              <span className="block animate-blur-in opacity-0 font-semibold" style={{ animationDelay: '0.4s', animationFillMode: 'forwards' }}>Crafted to last.</span>
-              <span className="block animate-blur-in opacity-0 font-semibold xl:text-9xl text-7xl" style={{ animationDelay: '0.6s', animationFillMode: 'forwards' }}>Worn with love.</span>
+              <span className="block animate-blur-in opacity-0 font-semibold" style={{ animationDelay: '0.4s', animationFillMode: 'forwards' }}>The jewelers</span>
+              <span className="block animate-blur-in opacity-0 font-semibold xl:text-8xl text-6xl" style={{ animationDelay: '0.6s', animationFillMode: 'forwards' }}>you can trust.</span>
             </h2>
             <p className="text-lg leading-relaxed mb-10 max-w-md mx-auto lg:mx-0 text-black animate-blur-in opacity-0" style={{ animationDelay: '0.8s', animationFillMode: 'forwards' }}>
-              Family-owned jeweler for custom design, repair, and fine jewelry. Walk-ins welcome.
+              Family-owned in Massapequa Park for 40+ years. Honest pricing, expert repairs, and fine jewelry done right.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start animate-blur-in opacity-0" style={{ animationDelay: '1s', animationFillMode: 'forwards' }}>
               <Link
                 href="/gallery"
-                className="group inline-flex items-center justify-center gap-3 bg-primary text-primary-foreground px-8 py-4 rounded-full text-sm tracking-wide boty-transition hover:bg-primary/90 boty-shadow"
+                className="group inline-flex items-center justify-center gap-3 bg-primary text-primary-foreground px-8 py-4 rounded-full text-sm tracking-wide site-transition hover:bg-primary/90 site-shadow"
               >
                 View Gallery
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 boty-transition" />
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 site-transition" />
               </Link>
+              <a
+                href={siteConfig.phoneHref}
+                className="inline-flex items-center justify-center gap-2 border border-foreground/25 text-foreground px-8 py-4 rounded-full text-sm tracking-wide site-transition hover:bg-foreground/5"
+              >
+                Call {siteConfig.phone}
+              </a>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Scroll indicator */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-black">
         <span className="text-xs tracking-widest uppercase font-bold">Scroll</span>
         <div className="w-px h-12 bg-foreground/20 relative overflow-hidden">
