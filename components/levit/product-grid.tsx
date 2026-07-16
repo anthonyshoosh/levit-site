@@ -1,9 +1,15 @@
 "use client"
 
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect, useRef, useCallback } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { designs, homePreviewCategories } from "@/lib/designs"
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  type CarouselApi,
+} from "@/components/ui/carousel"
 
 type Category = (typeof homePreviewCategories)[number]["value"]
 
@@ -11,11 +17,58 @@ const previewDesigns = designs.filter((design) =>
   homePreviewCategories.some((category) => category.value === design.category)
 )
 
+type DesignCardProps = {
+  design: (typeof previewDesigns)[number]
+  isVisible: boolean
+  isTransitioning: boolean
+  index: number
+}
+
+function DesignCard({
+  design,
+  isVisible,
+  isTransitioning,
+  index,
+}: DesignCardProps) {
+  return (
+    <div
+      className={`group transition-all duration-500 ease-out ${
+        isVisible && !isTransitioning
+          ? "opacity-100 scale-100"
+          : "opacity-0 scale-95"
+      }`}
+      style={{
+        transitionDelay: isTransitioning ? "0ms" : `${index * 80}ms`,
+      }}
+    >
+      <div className="bg-background rounded-3xl overflow-hidden site-shadow site-transition group-hover:scale-[1.02]">
+        <div className="relative aspect-square bg-muted overflow-hidden">
+          <Image
+            src={design.image}
+            alt={`${design.name} — ${design.description} at Levit Jewelers in Massapequa Park`}
+            fill
+            className="object-cover site-transition group-hover:scale-105"
+          />
+        </div>
+
+        <div className="p-5">
+          <h3 className="font-serif text-lg text-foreground mb-1">
+            {design.name}
+          </h3>
+          <p className="text-sm text-muted-foreground">{design.description}</p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export function ProductGrid() {
   const [selectedCategory, setSelectedCategory] = useState<Category>("rings")
   const [isVisible, setIsVisible] = useState(false)
   const [isTransitioning, setIsTransitioning] = useState(false)
   const [headerVisible, setHeaderVisible] = useState(false)
+  const [carouselApi, setCarouselApi] = useState<CarouselApi>()
+  const [currentSlide, setCurrentSlide] = useState(0)
   const gridRef = useRef<HTMLDivElement>(null)
   const headerRef = useRef<HTMLDivElement>(null)
 
@@ -34,6 +87,20 @@ export function ProductGrid() {
       }, 300)
     }
   }
+
+  const onCarouselSelect = useCallback((api: CarouselApi) => {
+    if (!api) return
+    setCurrentSlide(api.selectedScrollSnap())
+  }, [])
+
+  useEffect(() => {
+    if (!carouselApi) return
+    onCarouselSelect(carouselApi)
+    carouselApi.on("select", onCarouselSelect)
+    return () => {
+      carouselApi.off("select", onCarouselSelect)
+    }
+  }, [carouselApi, onCarouselSelect])
 
   useEffect(() => {
     previewDesigns.forEach((design) => {
@@ -117,7 +184,8 @@ export function ProductGrid() {
                 : {}
             }
           >
-            Engagement rings, everyday pieces, and custom work — come see them in person
+            Engagement rings, everyday pieces, and custom work — come see them
+            in person
           </p>
         </div>
 
@@ -152,40 +220,61 @@ export function ProductGrid() {
           </div>
         </div>
 
-        <div ref={gridRef} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {filteredDesigns.map((design, index) => (
-            <div
-              key={`${selectedCategory}-${design.id}`}
-              className={`group transition-all duration-500 ease-out ${
-                isVisible && !isTransitioning
-                  ? "opacity-100 scale-100"
-                  : "opacity-0 scale-95"
-              }`}
-              style={{
-                transitionDelay: isTransitioning ? "0ms" : `${index * 80}ms`,
-              }}
+        <div ref={gridRef}>
+          <div className="sm:hidden">
+            <Carousel
+              key={selectedCategory}
+              setApi={setCarouselApi}
+              opts={{ align: "start", dragFree: false }}
+              className="w-full"
             >
-              <div className="bg-background rounded-3xl overflow-hidden site-shadow site-transition group-hover:scale-[1.02]">
-                <div className="relative aspect-square bg-muted overflow-hidden">
-                  <Image
-                    src={design.image}
-                    alt={`${design.name} — ${design.description} at Levit Jewelers in Massapequa Park`}
-                    fill
-                    className="object-cover site-transition group-hover:scale-105"
-                  />
-                </div>
+              <CarouselContent className="-ml-4">
+                {filteredDesigns.map((design, index) => (
+                  <CarouselItem
+                    key={`${selectedCategory}-${design.id}`}
+                    className="pl-4 basis-[85%]"
+                  >
+                    <DesignCard
+                      design={design}
+                      isVisible={isVisible}
+                      isTransitioning={isTransitioning}
+                      index={index}
+                    />
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+            </Carousel>
 
-                <div className="p-5">
-                  <h3 className="font-serif text-lg text-foreground mb-1">
-                    {design.name}
-                  </h3>
-                  <p className="text-sm text-muted-foreground">
-                    {design.description}
-                  </p>
-                </div>
+            {filteredDesigns.length > 1 && (
+              <div className="flex justify-center gap-2 mt-6">
+                {filteredDesigns.map((design, index) => (
+                  <button
+                    key={`${selectedCategory}-dot-${design.id}`}
+                    type="button"
+                    aria-label={`Go to slide ${index + 1}`}
+                    onClick={() => carouselApi?.scrollTo(index)}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      currentSlide === index
+                        ? "w-6 bg-foreground"
+                        : "w-1.5 bg-foreground/25"
+                    }`}
+                  />
+                ))}
               </div>
-            </div>
-          ))}
+            )}
+          </div>
+
+          <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {filteredDesigns.map((design, index) => (
+              <DesignCard
+                key={`${selectedCategory}-${design.id}`}
+                design={design}
+                isVisible={isVisible}
+                isTransitioning={isTransitioning}
+                index={index}
+              />
+            ))}
+          </div>
         </div>
 
         <div className="text-center mt-12">

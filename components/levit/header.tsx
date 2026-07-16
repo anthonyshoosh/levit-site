@@ -48,11 +48,7 @@ export function Header() {
           </div>
 
           <div className="absolute left-1/2 -translate-x-1/2 max-w-[calc(100%-7rem)] flex justify-center">
-            <Logo
-              variant="wordmark"
-              priority
-              className="h-8 w-auto sm:h-9 md:h-10"
-            />
+            <Logo variant="wordmark" className="h-8 sm:h-9 md:h-10" />
           </div>
 
           <div className="flex items-center gap-4">

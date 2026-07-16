@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" fill="none" role="img" aria-label="Levit Jewelers">
+  <!-- Symmetric diamond ring + L that stays inside the silhouette -->
+  <path
+    fill="#4F5B3A"
+    fill-rule="evenodd"
+    d="
+      M28 12 H72 L90 40 L50 114 L10 40 Z
+      M35.5 20.5 H64.5 L79.5 40 L50 100.5 L20.5 40 Z
+    "
+  />
+  <!-- Girdle -->
+  <rect x="20.5" y="36.5" width="59" height="7" fill="#4F5B3A" />
+  <!-- L stem (centered on diamond axis) -->
+  <rect x="46.5" y="36.5" width="7" height="40" fill="#4F5B3A" />
+  <!-- L foot — meets the right pavilion edge -->
+  <rect x="46.5" y="69.5" width="25" height="7" fill="#4F5B3A" />
+</svg>
