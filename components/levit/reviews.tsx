@@ -113,7 +113,7 @@ export function Reviews() {
 
           <div className="md:hidden h-[600px]">
             <div className="relative overflow-hidden h-full">
-              <div className="animate-scroll-down hover:animate-scroll-down-slow">
+              <div className="animate-scroll-down-mobile hover:animate-scroll-down-mobile-slow">
                 {[...reviews, ...reviews].map((review, index) => (
                   <ReviewCard
                     key={`mobile-${review.id}-${index}`}

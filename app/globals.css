@@ -213,11 +213,22 @@
   animation: scroll-up 60s linear infinite;
 }
 
+/* Single-column stack has more cards, so it needs a slower loop to stay readable */
+.animate-scroll-down-mobile {
+  animation: scroll-down 75s linear infinite;
+}
+
+.animate-scroll-down-mobile-slow {
+  animation: scroll-down 120s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-scroll-down,
   .animate-scroll-up,
   .animate-scroll-down-slow,
-  .animate-scroll-up-slow {
+  .animate-scroll-up-slow,
+  .animate-scroll-down-mobile,
+  .animate-scroll-down-mobile-slow {
     animation: none;
   }
 }
