@@ -141,17 +141,20 @@
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Blur in animation */
+/*
+ * Fade-up entrance (kept as .animate-blur-in for existing call sites).
+ * Do not use filter: blur() here — on mobile Safari, fill-mode:forwards
+ * leaves text soft even at blur(0) because any filter promotes a bitmap layer.
+ * End at transform: none so text stays crisp after the animation.
+ */
 @keyframes blur-in {
   0% {
     opacity: 0;
-    filter: blur(12px);
     transform: translateY(10px);
   }
   100% {
     opacity: 1;
-    filter: blur(0);
-    transform: translateY(0);
+    transform: none;
   }
 }
 
@@ -173,4 +176,48 @@
 
 .animate-scale-fade-in {
   animation: scale-fade-in 0.6s ease-out;
+}
+
+/* Vertical review marquee */
+@keyframes scroll-down {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes scroll-up {
+  0% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.animate-scroll-down {
+  animation: scroll-down 30s linear infinite;
+}
+
+.animate-scroll-up {
+  animation: scroll-up 30s linear infinite;
+}
+
+.animate-scroll-down-slow {
+  animation: scroll-down 60s linear infinite;
+}
+
+.animate-scroll-up-slow {
+  animation: scroll-up 60s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scroll-down,
+  .animate-scroll-up,
+  .animate-scroll-down-slow,
+  .animate-scroll-up-slow {
+    animation: none;
+  }
 }
